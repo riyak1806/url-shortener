@@ -92,8 +92,17 @@ Shorten URL
 
 <br><br>
 
-<img src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&data={{ short_url }}">
+<img 
+    id="qrImage"
+    src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data={{ short_url }}"
+    alt="QR Code"
+>
 
+<br><br>
+
+<button onclick="downloadQR()" class="btn btn-primary btn-sm">
+Download QR
+</button>
 <br><br>
 
 <button onclick="copyLink()" class="btn btn-success btn-sm">
@@ -128,3 +137,23 @@ function copyLink() {
 
 </body>
 </html>
+
+<script>
+function copyLink() {
+    const link = "{{ short_url }}";
+    navigator.clipboard.writeText(link);
+    alert("Copied!");
+}
+
+function downloadQR() {
+    const img = document.getElementById("qrImage").src;
+
+    const link = document.createElement('a');
+    link.href = img;
+    link.download = "qr_code.png";
+
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+}
+</script>
