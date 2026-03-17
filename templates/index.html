@@ -1,28 +1,96 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+<meta charset="UTF-8">
 <title>URL Shortener</title>
+
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body {
+    background: linear-gradient(135deg, #ff416c, #ff4b2b);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.card {
+    border: none;
+    border-radius: 15px;
+    padding: 30px;
+    width: 400px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+h2 {
+    font-weight: bold;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.btn-custom {
+    background: #ff416c;
+    color: white;
+    border-radius: 10px;
+}
+
+.btn-custom:hover {
+    background: #ff4b2b;
+}
+
+.result-box {
+    margin-top: 20px;
+    padding: 10px;
+    background: #f8f9fa;
+    border-radius: 10px;
+    text-align: center;
+}
+</style>
 </head>
 
 <body>
 
-<h2>Simple URL Shortener</h2>
+<div class="card">
+    <h2>🔗 URL Shortener</h2>
 
-<form method="POST">
+    <form method="POST">
+        <input 
+            type="text" 
+            name="long_url" 
+            class="form-control mb-3" 
+            placeholder="Paste your long URL here..." 
+            required
+        >
 
-<input type="text" name="long_url" placeholder="Enter long URL" required>
+        <button type="submit" class="btn btn-custom w-100">
+            Shorten URL
+        </button>
+    </form>
 
-<button type="submit">Shorten URL</button>
+    {% if short_url %}
+    <div class="result-box">
+        <p><strong>Your Short URL:</strong></p>
+        <a href="{{ short_url }}" target="_blank">{{ short_url }}</a>
+        
+        <br><br>
 
-</form>
+        <button onclick="copyLink()" class="btn btn-success btn-sm">
+            Copy Link
+        </button>
+    </div>
+    {% endif %}
+</div>
 
-{% if short_url %}
-
-<p>Your Short URL:</p>
-
-<a href="{{ short_url }}">{{ short_url }}</a>
-
-{% endif %}
+<script>
+function copyLink() {
+    const link = "{{ short_url }}";
+    navigator.clipboard.writeText(link);
+    alert("Copied to clipboard!");
+}
+</script>
 
 </body>
 </html>
